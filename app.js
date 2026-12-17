@@ -105,7 +105,7 @@ function closeWin(id, to) {
   wins.delete(id); leaving.set(id, w);
   aim(w, to || w.source);
   w.classList.add('closing');
-  setTimeout(() => { w.remove(); if (leaving.get(id) === w) leaving.delete(id); }, 400);
+  setTimeout(() => { w.remove(); if (leaving.get(id) === w) leaving.delete(id); }, 240);
   syncDock();
 }
 const minimise = id => { const b = document.querySelector(`.dock [data-open="${id}"]`) || document.querySelector('.dock'); closeWin(id, centre(b)); };

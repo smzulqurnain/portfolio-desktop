@@ -44,7 +44,7 @@
     el.lastChild.innerHTML = typeof n.text === 'function' ? n.text() : n.text;
     if (n.open) el.dataset.open = n.open; // app.js opens the window on click
     let timer;
-    const hide = () => { clearTimeout(timer); el.classList.remove('in'); timer = setTimeout(() => el.remove(), 650); };
+    const hide = () => { clearTimeout(timer); el.classList.remove('in'); timer = setTimeout(() => el.remove(), 450); };
     const wait = () => { clearTimeout(timer); timer = setTimeout(hide, STAY); };
     let done = false;
     el.addEventListener('click', () => { done = true; hide(); });
