@@ -363,21 +363,6 @@ const setWall = () => { document.body.style.setProperty('--desk', WALLS[wall % W
 setWall();
 document.getElementById('wall').onclick = () => { wall++; setWall(); };
 
-// light / dark mode (index.html applies the saved choice before first paint)
-const themeBtn = document.getElementById('theme'), themeMeta = document.querySelector('meta[name="theme-color"]'), lightMeta = themeMeta.content;
-const isDark = () => document.documentElement.dataset.theme === 'dark';
-const syncTheme = () => {
-  themeBtn.setAttribute('aria-pressed', String(isDark()));
-  themeBtn.title = `Dark mode: ${isDark() ? 'on' : 'off'}`;
-  themeMeta.content = isDark() ? '#1e1f27' : lightMeta;
-};
-syncTheme();
-themeBtn.onclick = () => {
-  if (isDark()) delete document.documentElement.dataset.theme; else document.documentElement.dataset.theme = 'dark';
-  try { localStorage.setItem('theme', isDark() ? 'dark' : 'light'); } catch {}
-  syncTheme();
-};
-
 // clock
 const clock = document.getElementById('clock');
 const tickClock = () => { clock.textContent = new Date().toLocaleString('en-GB', { weekday: 'short', hour: '2-digit', minute: '2-digit' }).replace(',', ''); };
