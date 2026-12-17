@@ -269,6 +269,18 @@ video.post-img{display:block}
 @keyframes riinstall{0%{transform:translateY(30px) scale(.2);opacity:0}45%{transform:translateY(-18px) scale(1.15);opacity:1}70%{transform:translateY(0) scale(.95)}85%{transform:translateY(-6px)}100%{transform:none}}
 @keyframes ritoast{0%{opacity:0;transform:translate(-50%,-8px)}12%,80%{opacity:1;transform:translate(-50%,0)}100%{opacity:0}}
 
+/* ===== joke notifications (notes.js) ===== */
+.notes{position:fixed;top:46px;right:12px;z-index:8900;display:flex;flex-direction:column;align-items:flex-end;gap:8px;pointer-events:none}
+.note-toast{pointer-events:auto;display:flex;align-items:center;gap:11px;max-width:min(420px,calc(100vw - 24px));padding:11px 18px 11px 12px;background:var(--ink);color:var(--paper);border-radius:14px;font:700 13px/1.35 var(--ui);text-align:left;animation:notein .38s cubic-bezier(.2,1.4,.4,1) both}
+.note-toast svg{width:30px;height:30px;flex:none;--ink:#18191f}
+.note-toast span{overflow-wrap:anywhere;text-wrap:pretty}
+.note-toast em{font-weight:800}
+.note-toast.pop{animation:notein .38s cubic-bezier(.2,1.4,.4,1) both,notepop .5s 1.3s cubic-bezier(.3,1.6,.5,1)}
+.note-toast.out{animation:noteout .22s ease-in both}
+@keyframes notein{from{opacity:0;transform:translateX(40px)}}
+@keyframes notepop{40%{transform:scale(1.14) rotate(-1.5deg)}}
+@keyframes noteout{to{opacity:0;transform:translateX(40px)}}
+
 /* ===== dock ===== */
 .dock-wrap{position:fixed;bottom:14px;left:0;right:0;z-index:9000;display:flex;justify-content:center;pointer-events:none}
 .dock{pointer-events:auto;display:flex;gap:14px;align-items:flex-end;padding:12px 40px 18px;position:relative}
