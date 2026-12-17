@@ -4,6 +4,7 @@
 
   // icon art: 24x24, drawn on a coloured circle
   const I = {
+    check: ['var(--orange)', '<path d="M6.5 12.5l3.5 3.5 7.5-7.5"/>'],
     render: ['var(--mint)', '<path d="M12 5a7 7 0 11-6.6 4.7"/>'],
     clock: ['var(--pink)', '<path d="M12 7v5l3.5 2"/><circle cx="12" cy="12" r="7"/>'],
     file: ['var(--blue-soft)', '<path d="M7.5 5h6l3.5 3.5V19h-9.5z"/><path d="M13.5 5v3.5H17"/>'],
@@ -53,6 +54,8 @@
     tray.append(el); el.offsetWidth; el.classList.add('in'); wait();
     return el;
   }
+
+  window.notify = show; // also used by the game's "Game installed"
 
   // don't interrupt: tab in the background, typing, the game, a project or the showreel
   const busy = () => document.hidden || !PROJECTS.length

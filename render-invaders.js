@@ -303,11 +303,7 @@
 
   function unlock() {
     const fresh = installIcon(true);
-    const t = Object.assign(document.createElement('div'), { className: 'ri-toast' });
-    t.setAttribute('role', 'status');
-    t.innerHTML = `<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="var(--orange)"/><path d="M28 15 17 26l-5-5" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>${fresh ? 'Game installed' : 'Already installed'}</span>`;
-    document.body.append(t); t.offsetWidth; t.classList.add('in');
-    setTimeout(() => { t.classList.remove('in'); setTimeout(() => t.remove(), 600); }, 2400);
+    window.notify?.({ icon: 'check', text: fresh ? 'Game installed' : 'Already installed' }); // notes.js
     blip(660, .1, 'square', .05); setTimeout(() => blip(990, .18, 'square', .05), 110);
     APPS.invaders();
   }
