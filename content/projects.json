@@ -5,6 +5,7 @@
       "client": "Perodua",
       "category": "social",
       "thumbnail": "assets/thumbs/perodua-ev-launch.jpg",
+      "preview": "assets/previews/perodua-ev-launch.mp4",
       "blocks": [
         {
           "kind": "image",
@@ -69,6 +70,7 @@
       "client": "Morris Garages",
       "category": "social",
       "thumbnail": "assets/thumbs/mg-cyberster-launch.jpg",
+      "preview": "assets/previews/mg-cyberster-launch.mp4",
       "blocks": [
         {
           "kind": "image",
@@ -104,6 +106,7 @@
       "client": "Morris Garages",
       "category": "social",
       "thumbnail": "assets/thumbs/mg-ev4-launch.jpg",
+      "preview": "assets/previews/mg-ev4-launch.mp4",
       "blocks": [
         {
           "kind": "image",
@@ -167,6 +170,7 @@
       "client": "KFC",
       "category": "tvc",
       "thumbnail": "assets/thumbs/kfc-the-one-box.jpg",
+      "preview": "assets/previews/kfc-the-one-box.mp4",
       "blocks": [
         {
           "kind": "video",
@@ -199,6 +203,7 @@
       "client": "Rejoice",
       "category": "tvc",
       "thumbnail": "assets/thumbs/rejoice-poof-tvc.jpg",
+      "preview": "assets/previews/rejoice-poof-tvc.mp4",
       "blocks": [
         {
           "kind": "image",
@@ -251,6 +256,7 @@
       "client": "Pantene",
       "category": "tvc",
       "thumbnail": "assets/thumbs/pantene-id-sansa.jpg",
+      "preview": "assets/previews/pantene-id-sansa.mp4",
       "blocks": [
         {
           "kind": "image",
@@ -291,6 +297,7 @@
       "client": "PropertyGuru",
       "category": "social",
       "thumbnail": "assets/thumbs/propertyguru-datasense.jpg",
+      "preview": "assets/previews/propertyguru-datasense.mp4",
       "blocks": [
         {
           "kind": "image",
@@ -367,6 +374,7 @@
       "client": "Personal",
       "category": "hobby",
       "thumbnail": "assets/thumbs/mitsubishi-triton-ai-test.jpg",
+      "preview": "assets/previews/mitsubishi-triton-ai-test.mp4",
       "blocks": [
         {
           "kind": "image",
@@ -419,6 +427,7 @@
       "client": "Personal",
       "category": "hobby",
       "thumbnail": "assets/thumbs/ai-projects.jpg",
+      "preview": "assets/previews/ai-projects.mp4",
       "blocks": [
         {
           "kind": "text",
@@ -513,6 +522,7 @@
       "client": "Yeo's",
       "category": "social",
       "thumbnail": "assets/thumbs/yeo-s-social-media.jpg",
+      "preview": "assets/previews/yeo-s-social-media.mp4",
       "blocks": [
         {
           "kind": "text",
@@ -610,6 +620,7 @@
       "client": "Maggi",
       "category": "tvc",
       "thumbnail": "assets/thumbs/maggi-cukup-rasa.jpg",
+      "preview": "assets/previews/maggi-cukup-rasa.mp4",
       "blocks": [
         {
           "kind": "video",
@@ -652,6 +663,7 @@
       "client": "Mitsubishi",
       "category": "social",
       "thumbnail": "assets/thumbs/triton-ride-with-the-stars.jpg",
+      "preview": "assets/previews/triton-ride-with-the-stars.mp4",
       "blocks": [
         {
           "kind": "image",
@@ -757,6 +769,7 @@
       "client": "SimplySiti",
       "category": "tvc",
       "thumbnail": "assets/thumbs/simplysiti-rose-luxe.jpg",
+      "preview": "assets/previews/simplysiti-rose-luxe.mp4",
       "blocks": [
         {
           "kind": "video",
@@ -774,6 +787,7 @@
       "client": "Perodua",
       "category": "social",
       "thumbnail": "assets/thumbs/perodua-content.jpg",
+      "preview": "assets/previews/perodua-content.mp4",
       "blocks": [
         {
           "kind": "text",
@@ -848,6 +862,7 @@
       "client": "Perodua",
       "category": "social",
       "thumbnail": "assets/thumbs/perodua-ativa-kol.jpg",
+      "preview": "assets/previews/perodua-ativa-kol.mp4",
       "blocks": [
         {
           "kind": "image",
@@ -914,6 +929,7 @@
       "client": "Proton",
       "category": "social",
       "thumbnail": "assets/thumbs/proton-social-media.jpg",
+      "preview": "assets/previews/proton-social-media.mp4",
       "blocks": [
         {
           "kind": "image",
@@ -929,44 +945,36 @@
           "text": "Comparison 01 - Extend the background, remove subtitles, change plate number"
         },
         {
-          "kind": "gallery",
-          "images": [
-            "assets/projects/proton-social-media/02.mp4",
-            "assets/projects/proton-social-media/03.mp4"
-          ]
+          "kind": "compare",
+          "before": "assets/projects/proton-social-media/02.mp4",
+          "after": "assets/projects/proton-social-media/03.mp4"
         },
         {
           "kind": "text",
           "text": "Comparison 02 - Remove subtitles and change plate number"
         },
         {
-          "kind": "gallery",
-          "images": [
-            "assets/projects/proton-social-media/04.mp4",
-            "assets/projects/proton-social-media/05.mp4"
-          ]
+          "kind": "compare",
+          "before": "assets/projects/proton-social-media/04.mp4",
+          "after": "assets/projects/proton-social-media/05.mp4"
         },
         {
           "kind": "text",
           "text": "Comparison 03 - Change plate number"
         },
         {
-          "kind": "gallery",
-          "images": [
-            "assets/projects/proton-social-media/06.mp4",
-            "assets/projects/proton-social-media/07.mp4"
-          ]
+          "kind": "compare",
+          "before": "assets/projects/proton-social-media/06.mp4",
+          "after": "assets/projects/proton-social-media/07.mp4"
         },
         {
           "kind": "text",
           "text": "Comparison 04 - Revamp the road floor, remove the supers, and change the plate number"
         },
         {
-          "kind": "gallery",
-          "images": [
-            "assets/projects/proton-social-media/08.mp4",
-            "assets/projects/proton-social-media/09.mp4"
-          ]
+          "kind": "compare",
+          "before": "assets/projects/proton-social-media/08.mp4",
+          "after": "assets/projects/proton-social-media/09.mp4"
         },
         {
           "kind": "video",
@@ -978,22 +986,18 @@
           "text": "Comparison 05 - Regrade the color and change the big plate number"
         },
         {
-          "kind": "gallery",
-          "images": [
-            "assets/projects/proton-social-media/10.mp4",
-            "assets/projects/proton-social-media/11.mp4"
-          ]
+          "kind": "compare",
+          "before": "assets/projects/proton-social-media/10.mp4",
+          "after": "assets/projects/proton-social-media/11.mp4"
         },
         {
           "kind": "text",
           "text": "Comparison 06 - Change the generic plate number to it's respective model plate"
         },
         {
-          "kind": "gallery",
-          "images": [
-            "assets/projects/proton-social-media/12.mp4",
-            "assets/projects/proton-social-media/13.mp4"
-          ]
+          "kind": "compare",
+          "before": "assets/projects/proton-social-media/12.mp4",
+          "after": "assets/projects/proton-social-media/13.mp4"
         },
         {
           "kind": "video",
@@ -1119,6 +1123,7 @@
       "client": "GIGA Shipping",
       "category": "social",
       "thumbnail": "assets/thumbs/giga-shipping-gmg-2024.jpg",
+      "preview": "assets/previews/giga-shipping-gmg-2024.mp4",
       "blocks": [
         {
           "kind": "image",
@@ -1211,6 +1216,7 @@
       "client": "MHTC",
       "category": "social",
       "thumbnail": "assets/thumbs/mhtc-seasonal-greetings.jpg",
+      "preview": "assets/previews/mhtc-seasonal-greetings.mp4",
       "blocks": [
         {
           "kind": "video",
@@ -1238,38 +1244,31 @@
       "client": "Mitsubishi",
       "category": "social",
       "thumbnail": "assets/thumbs/mitsubishi-xpander-walkthrough.jpg",
+      "preview": "assets/previews/mitsubishi-xpander-walkthrough.mp4",
       "blocks": [
         {
           "kind": "image",
           "image": "assets/projects/mitsubishi-xpander-walkthrough/01.jpg"
         },
         {
-          "kind": "gallery",
-          "images": [
-            "assets/projects/mitsubishi-xpander-walkthrough/02.mp4",
-            "assets/projects/mitsubishi-xpander-walkthrough/03.mp4"
-          ]
+          "kind": "compare",
+          "before": "assets/projects/mitsubishi-xpander-walkthrough/02.mp4",
+          "after": "assets/projects/mitsubishi-xpander-walkthrough/03.mp4"
         },
         {
-          "kind": "gallery",
-          "images": [
-            "assets/projects/mitsubishi-xpander-walkthrough/04.mp4",
-            "assets/projects/mitsubishi-xpander-walkthrough/05.mp4"
-          ]
+          "kind": "compare",
+          "before": "assets/projects/mitsubishi-xpander-walkthrough/04.mp4",
+          "after": "assets/projects/mitsubishi-xpander-walkthrough/05.mp4"
         },
         {
-          "kind": "gallery",
-          "images": [
-            "assets/projects/mitsubishi-xpander-walkthrough/06.mp4",
-            "assets/projects/mitsubishi-xpander-walkthrough/07.mp4"
-          ]
+          "kind": "compare",
+          "before": "assets/projects/mitsubishi-xpander-walkthrough/06.mp4",
+          "after": "assets/projects/mitsubishi-xpander-walkthrough/07.mp4"
         },
         {
-          "kind": "gallery",
-          "images": [
-            "assets/projects/mitsubishi-xpander-walkthrough/08.mp4",
-            "assets/projects/mitsubishi-xpander-walkthrough/09.mp4"
-          ]
+          "kind": "compare",
+          "before": "assets/projects/mitsubishi-xpander-walkthrough/08.mp4",
+          "after": "assets/projects/mitsubishi-xpander-walkthrough/09.mp4"
         },
         {
           "kind": "text",
@@ -1282,6 +1281,7 @@
       "client": "Perodua",
       "category": "social",
       "thumbnail": "assets/thumbs/perodua-p-circle-teaser.jpg",
+      "preview": "assets/previews/perodua-p-circle-teaser.mp4",
       "blocks": [
         {
           "kind": "image",
@@ -1329,6 +1329,7 @@
       "client": "Perodua",
       "category": "social",
       "thumbnail": "assets/thumbs/perodua-merdeka-case-study-2024.jpg",
+      "preview": "assets/previews/perodua-merdeka-case-study-2024.mp4",
       "blocks": [
         {
           "kind": "image",
@@ -1363,6 +1364,7 @@
       "client": "Proton",
       "category": "social",
       "thumbnail": "assets/thumbs/proton-social-media-photo-manipulation.jpg",
+      "preview": "assets/previews/proton-social-media-photo-manipulation.mp4",
       "blocks": [
         {
           "kind": "image",
@@ -1481,6 +1483,7 @@
       "client": "PADU",
       "category": "social",
       "thumbnail": "assets/thumbs/pembelajaran-abad-ke-21-pak21.jpg",
+      "preview": "assets/previews/pembelajaran-abad-ke-21-pak21.mp4",
       "blocks": [
         {
           "kind": "image",
@@ -1591,6 +1594,7 @@
       "client": "SSM",
       "category": "social",
       "thumbnail": "assets/thumbs/projek-inspirasiku-ssm.jpg",
+      "preview": "assets/previews/projek-inspirasiku-ssm.mp4",
       "blocks": [
         {
           "kind": "video",
@@ -1663,6 +1667,7 @@
       "client": "MHTC",
       "category": "social",
       "thumbnail": "assets/thumbs/mhtc-meet-greet-session.jpg",
+      "preview": "assets/previews/mhtc-meet-greet-session.mp4",
       "blocks": [
         {
           "kind": "video",
@@ -1680,6 +1685,7 @@
       "client": "Astro",
       "category": "social",
       "thumbnail": "assets/thumbs/astro-raya-kuasa-7.jpg",
+      "preview": "assets/previews/astro-raya-kuasa-7.mp4",
       "blocks": [
         {
           "kind": "video",
@@ -1697,6 +1703,7 @@
       "client": "Wira Capital",
       "category": "social",
       "thumbnail": "assets/thumbs/wira-capital-infographic.jpg",
+      "preview": "assets/previews/wira-capital-infographic.mp4",
       "blocks": [
         {
           "kind": "video",
@@ -1714,6 +1721,7 @@
       "client": "PERKESO",
       "category": "tvc",
       "thumbnail": "assets/thumbs/perkeso-myfuturejobs.jpg",
+      "preview": "assets/previews/perkeso-myfuturejobs.mp4",
       "blocks": [
         {
           "kind": "image",
@@ -1735,6 +1743,7 @@
       "client": "Milo",
       "category": "tvc",
       "thumbnail": "assets/thumbs/milo-fuel-your-will-dooh.jpg",
+      "preview": "assets/previews/milo-fuel-your-will-dooh.mp4",
       "blocks": [
         {
           "kind": "gallery",
@@ -1787,6 +1796,7 @@
       "client": "KFC",
       "category": "tvc",
       "thumbnail": "assets/thumbs/kfc-digital-out-of-home-dooh-collections.jpg",
+      "preview": "assets/previews/kfc-digital-out-of-home-dooh-collections.mp4",
       "blocks": [
         {
           "kind": "image",
@@ -1893,6 +1903,7 @@
       "client": "Burger King",
       "category": "tvc",
       "thumbnail": "assets/thumbs/burger-king-crispy-cheesy-bbq.jpg",
+      "preview": "assets/previews/burger-king-crispy-cheesy-bbq.mp4",
       "blocks": [
         {
           "kind": "video",
@@ -1910,6 +1921,7 @@
       "client": "Nestum",
       "category": "tvc",
       "thumbnail": "assets/thumbs/nestum-tambahje.jpg",
+      "preview": "assets/previews/nestum-tambahje.mp4",
       "blocks": [
         {
           "kind": "video",
@@ -1937,6 +1949,7 @@
       "client": "Ambi Pur",
       "category": "tvc",
       "thumbnail": "assets/thumbs/ambipur-merlion.jpg",
+      "preview": "assets/previews/ambipur-merlion.mp4",
       "blocks": [
         {
           "kind": "video",
@@ -1954,6 +1967,7 @@
       "client": "Dumex",
       "category": "tvc",
       "thumbnail": "assets/thumbs/dugro-repurpose-2020.jpg",
+      "preview": "assets/previews/dugro-repurpose-2020.mp4",
       "blocks": [
         {
           "kind": "video",
@@ -1978,6 +1992,7 @@
       "client": "Celcom",
       "category": "tvc",
       "thumbnail": "assets/thumbs/iklan-raya-celcom-2021-hasrat-syawal-tok.jpg",
+      "preview": "assets/previews/iklan-raya-celcom-2021-hasrat-syawal-tok.mp4",
       "blocks": [
         {
           "kind": "video",
@@ -1995,6 +2010,7 @@
       "client": "Munchy's",
       "category": "tvc",
       "thumbnail": "assets/thumbs/munchy-s-lexus-sandwich.jpg",
+      "preview": "assets/previews/munchy-s-lexus-sandwich.mp4",
       "blocks": [
         {
           "kind": "video",
@@ -2027,6 +2043,7 @@
       "client": "Pantene",
       "category": "tvc",
       "thumbnail": "assets/thumbs/pantene-3-minute-miracle.jpg",
+      "preview": "assets/previews/pantene-3-minute-miracle.mp4",
       "blocks": [
         {
           "kind": "image",
@@ -2059,6 +2076,7 @@
       "client": "Pantene",
       "category": "tvc",
       "thumbnail": "assets/thumbs/pantene-salontastic-collection.jpg",
+      "preview": "assets/previews/pantene-salontastic-collection.mp4",
       "blocks": [
         {
           "kind": "image",
@@ -2088,6 +2106,7 @@
       "client": "Pantene",
       "category": "tvc",
       "thumbnail": "assets/thumbs/pantene-goldmine-2-0.jpg",
+      "preview": "assets/previews/pantene-goldmine-2-0.mp4",
       "blocks": [
         {
           "kind": "image",
@@ -2137,6 +2156,7 @@
       "client": "Ambi Pur",
       "category": "tvc",
       "thumbnail": "assets/thumbs/ambipur-tagon.jpg",
+      "preview": "assets/previews/ambipur-tagon.mp4",
       "blocks": [
         {
           "kind": "video",
@@ -2172,6 +2192,7 @@
       "client": "Berocca",
       "category": "tvc",
       "thumbnail": "assets/thumbs/berocca-ramadan-2020.jpg",
+      "preview": "assets/previews/berocca-ramadan-2020.mp4",
       "blocks": [
         {
           "kind": "video",
@@ -2199,6 +2220,7 @@
       "client": "Pantene",
       "category": "tvc",
       "thumbnail": "assets/thumbs/pantene-sansa-series.jpg",
+      "preview": "assets/previews/pantene-sansa-series.mp4",
       "blocks": [
         {
           "kind": "image",
@@ -2279,6 +2301,7 @@
       "client": "Touch 'n Go",
       "category": "tvc",
       "thumbnail": "assets/thumbs/touch-n-go-everyday-cashback.jpg",
+      "preview": "assets/previews/touch-n-go-everyday-cashback.mp4",
       "blocks": [
         {
           "kind": "image",
@@ -2307,6 +2330,7 @@
       "client": "Pantene",
       "category": "tvc",
       "thumbnail": "assets/thumbs/pantene-kartini-short-hair.jpg",
+      "preview": "assets/previews/pantene-kartini-short-hair.mp4",
       "blocks": [
         {
           "kind": "image",
@@ -2341,6 +2365,7 @@
       "client": "MamyPoko",
       "category": "tvc",
       "thumbnail": "assets/thumbs/mamypoko-antimos.jpg",
+      "preview": "assets/previews/mamypoko-antimos.mp4",
       "blocks": [
         {
           "kind": "image",
@@ -2372,6 +2397,7 @@
       "client": "Dumex",
       "category": "tvc",
       "thumbnail": "assets/thumbs/dumex-dugro.jpg",
+      "preview": "assets/previews/dumex-dugro.mp4",
       "blocks": [
         {
           "kind": "video",
@@ -2413,6 +2439,7 @@
       "client": "WARIS",
       "category": "events",
       "thumbnail": "assets/thumbs/waris-lagu-bola.jpg",
+      "preview": "assets/previews/waris-lagu-bola.mp4",
       "blocks": [
         {
           "kind": "video",
@@ -2430,6 +2457,7 @@
       "client": "Red Garage",
       "category": "events",
       "thumbnail": "assets/thumbs/kl-bike-week-2016.jpg",
+      "preview": "assets/previews/kl-bike-week-2016.mp4",
       "blocks": [
         {
           "kind": "image",
@@ -2451,6 +2479,7 @@
       "client": "Alha Alfa",
       "category": "events",
       "thumbnail": "assets/thumbs/2nd-alha-alfa-dinner-awards-2018.jpg",
+      "preview": "assets/previews/2nd-alha-alfa-dinner-awards-2018.mp4",
       "blocks": [
         {
           "kind": "image",
@@ -2634,6 +2663,7 @@
       "client": "FELDA",
       "category": "events",
       "thumbnail": "assets/thumbs/pelancaran-hari-peneroka-felda-2021-intro.jpg",
+      "preview": "assets/previews/pelancaran-hari-peneroka-felda-2021-intro.mp4",
       "blocks": [
         {
           "kind": "image",
@@ -2655,6 +2685,7 @@
       "client": "Yayasan Mustika Kasih",
       "category": "events",
       "thumbnail": "assets/thumbs/yayasan-mustika-kasih-ashraf-muslim-and-friends.jpg",
+      "preview": "assets/previews/yayasan-mustika-kasih-ashraf-muslim-and-friends.mp4",
       "blocks": [
         {
           "kind": "video",
@@ -2672,6 +2703,7 @@
       "client": "Personal",
       "category": "hobby",
       "thumbnail": "assets/thumbs/paintgasm.jpg",
+      "preview": "assets/previews/paintgasm.mp4",
       "blocks": [
         {
           "kind": "image",
@@ -2701,6 +2733,7 @@
       "client": "Personal",
       "category": "hobby",
       "thumbnail": "assets/thumbs/wtf-shoes-wishlist-part-2.jpg",
+      "preview": "assets/previews/wtf-shoes-wishlist-part-2.mp4",
       "blocks": [
         {
           "kind": "text",
@@ -2748,6 +2781,7 @@
       "client": "Personal",
       "category": "hobby",
       "thumbnail": "assets/thumbs/buzz-lightyear-tuner-edition.jpg",
+      "preview": "assets/previews/buzz-lightyear-tuner-edition.mp4",
       "blocks": [
         {
           "kind": "text",
@@ -2786,6 +2820,7 @@
       "client": "Personal",
       "category": "hobby",
       "thumbnail": "assets/thumbs/iamvaccinated-ar-filter.jpg",
+      "preview": "assets/previews/iamvaccinated-ar-filter.mp4",
       "blocks": [
         {
           "kind": "text",
@@ -2818,6 +2853,7 @@
       "client": "Personal",
       "category": "hobby",
       "thumbnail": "assets/thumbs/shoes-wishlist.jpg",
+      "preview": "assets/previews/shoes-wishlist.mp4",
       "blocks": [
         {
           "kind": "video",
@@ -2835,6 +2871,7 @@
       "client": "Personal",
       "category": "hobby",
       "thumbnail": "assets/thumbs/bmw-6-series-e24-1978.jpg",
+      "preview": "assets/previews/bmw-6-series-e24-1978.mp4",
       "blocks": [
         {
           "kind": "image",
@@ -2884,6 +2921,7 @@
       "client": "Personal",
       "category": "hobby",
       "thumbnail": "assets/thumbs/proton-x50-back-to-the-future-inspired.jpg",
+      "preview": "assets/previews/proton-x50-back-to-the-future-inspired.mp4",
       "blocks": [
         {
           "kind": "text",
@@ -2931,6 +2969,7 @@
       "client": "Personal",
       "category": "hobby",
       "thumbnail": "assets/thumbs/proton-x50-render-study.jpg",
+      "preview": "assets/previews/proton-x50-render-study.mp4",
       "blocks": [
         {
           "kind": "text",
@@ -2967,6 +3006,7 @@
       "client": "Personal",
       "category": "hobby",
       "thumbnail": "assets/thumbs/boom-beach-assets-reimagine.jpg",
+      "preview": "assets/previews/boom-beach-assets-reimagine.mp4",
       "blocks": [
         {
           "kind": "text",

@@ -176,6 +176,21 @@ button.wg:hover{transform:translateY(-3px)}
 .post-img{width:100%;border:var(--stroke) solid var(--ink);border-radius:10px}
 .post-gallery{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
 
+/* before / after slider (motion.js) */
+.compare{position:relative;width:100%;margin:0 auto;aspect-ratio:16/9;overflow:hidden;border:var(--stroke) solid var(--ink);border-radius:10px;background:var(--ink);cursor:ew-resize;touch-action:pan-y;user-select:none}
+.compare.squarish{max-width:480px}
+.compare video,.compare img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0;aspect-ratio:auto}
+.cmp-before{clip-path:inset(0 calc(100% - var(--p)) 0 0)}
+.cmp-line{position:absolute;top:0;bottom:0;left:var(--p);width:3px;margin-left:-1.5px;background:var(--paper);pointer-events:none}
+.cmp-line svg{position:absolute;top:50%;left:50%;width:38px;height:38px;margin:-19px;padding:7px;border:var(--stroke) solid var(--ink);border-radius:50%;background:var(--yellow);fill:none;stroke:var(--ink);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s var(--spring)}
+.compare:hover .cmp-line svg{transform:scale(1.1)}
+.compare.held .cmp-line svg{transform:scale(.94)}
+.cmp-tag{position:absolute;top:10px;padding:3px 10px;border:var(--stroke) solid var(--ink);border-radius:var(--r-ctl);background:var(--paper);font-size:11px;font-weight:700;pointer-events:none;transition:opacity .15s}
+.cmp-tag.l{left:10px}.cmp-tag.r{right:10px}
+.at-start .cmp-tag.l,.at-end .cmp-tag.r{opacity:0}
+.compare input{position:absolute;inset:0;opacity:0;pointer-events:none}
+.compare:has(input:focus-visible){outline:3px solid var(--orange);outline-offset:2px}
+
 video.post-img{display:block}
 .post-gallery img,.post-gallery video{height:210px;width:auto;flex:0 0 auto;max-width:100%;object-fit:contain;border:var(--stroke) solid var(--ink);border-radius:10px;background:var(--chrome)}
 .player{position:relative;width:100%;background:var(--ink);border:var(--stroke) solid var(--ink);border-radius:10px;overflow:hidden;margin:0 auto}
@@ -201,8 +216,13 @@ video.post-img{display:block}
 .results.files{padding-top:4px}
 .empty{grid-column:1/-1}
 .file{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:11px;font-weight:600;text-align:center;line-height:1.25;padding:4px;border-radius:8px}
-.file img{width:100%;aspect-ratio:16/10;object-fit:cover;border:var(--stroke) solid var(--ink);border-radius:10px;transition:transform .22s var(--spring)}
-.file:hover img{transform:rotate(-2deg) scale(1.04)}
+.shot{position:relative;display:block;width:100%;aspect-ratio:16/9;overflow:hidden;border:var(--stroke) solid var(--ink);border-radius:10px;transition:transform .22s var(--spring)}
+.shot img,.shot video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+/* hover preview (motion.js): the clip fades in over the still */
+.shot video{opacity:0;transition:opacity .15s}
+.shot.on video{opacity:1}
+.file[data-clip]:hover .shot{transform:scale(1.04)}
+.file:not([data-clip]):hover .shot{transform:rotate(-2deg) scale(1.04)}
 .folder-note{padding:0 16px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;color:var(--muted);font-size:12px}
 .finder{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:18px 8px;padding:20px 16px 24px;background:var(--paper)}
 .finder button{display:flex;flex-direction:column;align-items:center;gap:7px;padding:6px 4px;border-radius:10px}

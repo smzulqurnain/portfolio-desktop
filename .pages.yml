@@ -46,6 +46,12 @@ content:
             label: Thumbnail (16:9, about 640×360)
             type: image
             required: true
+          - name: preview
+            label: Hover clip (optional)
+            description: A short silent .mp4, 2 to 4 seconds and under about 500 KB. Plays when the mouse rests on the thumbnail.
+            type: file
+            options:
+              extensions: [mp4, webm]
           - name: blocks
             label: Post content
             type: object
@@ -64,6 +70,7 @@ content:
                     - { value: image, label: Image }
                     - { value: gallery, label: Image row (several images) }
                     - { value: video, label: Video }
+                    - { value: compare, label: Before and after slider }
               - name: text
                 label: Text
                 description: For Text blocks. A short line shows as a heading. Leave a blank line between paragraphs.
@@ -81,6 +88,18 @@ content:
                 list: true
                 options:
                   extensions: [jpg, jpeg, png, gif, webp, avif, svg, mp4, webm, mov]
+              - name: before
+                label: Before
+                description: For Before and after blocks. An image or short .mp4, the same size and length as the After one.
+                type: file
+                options:
+                  extensions: [jpg, jpeg, png, webp, avif, mp4, webm]
+              - name: after
+                label: After
+                description: For Before and after blocks.
+                type: file
+                options:
+                  extensions: [jpg, jpeg, png, webp, avif, mp4, webm]
               - name: video
                 label: Video link
                 description: For Video blocks. A Vimeo, YouTube or Behance/Adobe video embed link.

@@ -15,6 +15,7 @@ async function loadContent() {
       slug: id, title: String(p.title), client: String(p.client || ''),
       cat: FOLDERS[p.category] ? p.category : 'social',
       img: safeUrl(p.thumbnail),
+      clip: safeUrl(p.preview),
       blocks: (p.blocks || []).map(cleanBlock).filter(Boolean),
     };
   });
@@ -28,6 +29,7 @@ function cleanBlock(b) {
   if (kind === 'text') return b.text ? { kind, text: String(b.text) } : null;
   if (kind === 'image') { const image = safeUrl(b.image); return image ? { kind, image } : null; }
   if (kind === 'gallery') { const images = (b.images || []).map(safeUrl).filter(Boolean); return images.length ? { kind, images } : null; }
+  if (kind === 'compare') { const before = safeUrl(b.before), after = safeUrl(b.after); return before && after ? { kind, before, after } : null; }
   if (kind === 'video') { const video = safeUrl(b.video); return video ? { kind, video, shape: SHAPES.includes(b.shape) ? b.shape : 'wide' } : null; }
   return null;
 }
@@ -188,7 +190,7 @@ function drag(el) {
 }
 
 // ---------- apps ----------
-const card = p => `<button class="file" data-proj="${p.slug}"><img src="${p.img}" alt="" loading="lazy">${esc(p.title)}</button>`;
+const card = p => `<button class="file" data-proj="${p.slug}"${p.clip ? ` data-clip="${p.clip}"` : ''}><span class="shot"><img src="${p.img}" alt="" loading="lazy"></span>${esc(p.title)}</button>`;
 
 const APPS = {
   work() {
@@ -311,7 +313,7 @@ function openFolder(key) {
   const f = FOLDERS[key];
   const items = PROJECTS.filter(p => p.cat === key);
   const files = items.length
-    ? `<div class="files">${items.map(p => `<button class="file" data-proj="${p.slug}"><img src="${p.img}" alt="" loading="lazy">${esc(p.title)}</button>`).join('')}</div>`
+    ? `<div class="files">${items.map(card).join('')}</div>`
     : `<div class="note"><p>Nothing here yet.</p></div>`;
   openWin('folder:' + key, {
     title: `${f.name} — ${items.length} item${items.length === 1 ? '' : 's'}`, w: 520,
@@ -357,6 +359,7 @@ function projectHtml(p) {
       return short ? `<h4 class="post-h">${esc(b.text).replace(/\n/g, ' ')}</h4>` : `<div class="post-text">${paras(b.text)}</div>`;
     }
     if (b.kind === 'image') return media(b.image, 'post-img');
+    if (b.kind === 'compare') return compareHtml(b);
     if (b.kind === 'gallery') return `<div class="post-gallery">${b.images.map(g => media(g)).join('')}</div>`;
     if (b.kind === 'video') return player(b.video, p.title, b.shape);
     return '';
@@ -366,7 +369,10 @@ function projectHtml(p) {
       <div class="post">${body}</div>
       ${next !== p ? `<button class="next" data-next="${next.slug}"><img src="${next.img}" alt="" loading="lazy"><span><small>Next project</small>${esc(next.title)}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>` : ''}</article>`;
 }
-const playClips = w => w.querySelectorAll('video.loop-clip').forEach(v => clipObserver ? clipObserver.observe(v) : (v.autoplay = true));
+const playClips = w => {
+  w.querySelectorAll('video.loop-clip').forEach(v => clipObserver ? clipObserver.observe(v) : (v.autoplay = true));
+  setupCompare(w); // motion.js
+};
 
 function openProject(slug) {
   const p = PROJECTS.find(x => x.slug === slug); if (!p) return;
