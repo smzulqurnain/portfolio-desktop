@@ -146,7 +146,10 @@ button.wg:hover{transform:translateY(-3px)}
 .btn.ghost:hover{background:var(--yellow-soft)}
 
 /* post (project window) */
-.proj-hero{width:100%;max-height:min(420px,52vh);object-fit:contain;background:var(--paper);display:block;border-bottom:var(--stroke) solid var(--ink)}
+/* short banner: the whole image fits, and a blurred copy fills the sides */
+.proj-hero{position:relative;overflow:hidden;background:var(--paper);border-bottom:var(--stroke) solid var(--ink)}
+.proj .proj-hero img{position:relative;width:100%;height:auto;max-height:clamp(150px,27vh,230px);aspect-ratio:auto;border:0;object-fit:contain}
+.proj .proj-hero .fill{position:absolute;inset:-40px;width:calc(100% + 80px);height:calc(100% + 80px);max-width:none;max-height:none;object-fit:cover;filter:blur(30px) brightness(.8)}
 .proj-info h3 small{display:block;font:500 12px var(--ui);color:var(--muted);margin-top:3px}
 .post{padding:0 22px 26px;display:flex;flex-direction:column;gap:14px}
 .post-h{margin:12px 0 -4px;font:800 18px/1.2 var(--display)}

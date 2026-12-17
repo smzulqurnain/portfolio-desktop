@@ -72,7 +72,7 @@ const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '
 const desk = document.getElementById('desk');
 const tpl = document.getElementById('win-tpl');
 const wins = new Map();
-let z = 20, cascade = 0;
+let z = 20;
 const mobile = () => matchMedia('(max-width:720px)').matches;
 
 function focusWin(w) {
@@ -110,7 +110,7 @@ function closeWin(id, to) {
 }
 const minimise = id => { const b = document.querySelector(`.dock [data-open="${id}"]`) || document.querySelector('.dock'); closeWin(id, centre(b)); };
 
-function openWin(id, { title, body, w = 560, h, x, y, foot }) {
+function openWin(id, { title, body, w = 560, h }) {
   if (wins.has(id)) { focusWin(wins.get(id)); return wins.get(id); }
   const el = tpl.content.firstElementChild.cloneNode(true);
   el.querySelector('.win-title').textContent = title;
@@ -121,21 +121,19 @@ function openWin(id, { title, body, w = 560, h, x, y, foot }) {
   const width = Math.min(w, vw - 24);
   el.style.width = width + 'px';
   if (h) el.style.height = Math.min(h, vh - 130) + 'px';
-  const narrow = mobile();
-  const cx = narrow ? 12 : x ?? Math.max(12, (vw - width) / 2 + (cascade % 5) * 26 - 52);
-  const cy = narrow ? 8 + (cascade % 4) * 18 : y ?? 30 + (cascade % 5) * 24;
-  cascade++;
-  el.style.left = Math.max(12, Math.min(cx, vw - width - 12)) + 'px';
-  el.style.top = cy + 'px';
   el.querySelector('.close').onclick = e => { e.stopPropagation(); closeWin(id); };
   el.querySelector('.min').onclick = e => { e.stopPropagation(); minimise(id); };
   el.querySelector('.max').onclick = e => e.stopPropagation(); // green button: inactive
   el.addEventListener('pointerdown', () => focusWin(el));
   drag(el);
   const old = leaving.get(id);
-  if (old) { el.style.left = old.style.left; el.style.top = old.style.top; } // reopened while closing: same spot
   el.classList.add('pre');
-  desk.append(el); wins.set(id, el); focusWin(el);
+  desk.append(el);
+  // open in the centre, between the menu bar and the dock
+  el.style.left = Math.max(12, (vw - width) / 2) + 'px';
+  el.style.top = Math.max(10, (vh - 96 - el.offsetHeight) / 2) + 'px';
+  if (old) { el.style.left = old.style.left; el.style.top = old.style.top; } // reopened while closing: same spot
+  wins.set(id, el); focusWin(el);
   el.source = source && performance.now() - source.t < 400 ? source : null;
   aim(el, el.source);
   if (old) { // carry on from exactly where the closing window had got to
@@ -191,13 +189,12 @@ function drag(el) {
 // ---------- apps ----------
 const card = p => `<button class="file" data-proj="${p.slug}"><img src="${p.img}" alt="" loading="lazy">${esc(p.title)}</button>`;
 
-const workTop = () => { const vh = innerHeight - 34; return Math.max(10, (vh - 100 - Math.min(640, vh - 130)) / 2); };
 const APPS = {
   work() {
     const name = S.logo_word || (S.name || 'Zulqurnain').split(' ').pop();
     const logo = [...name].map((c, i) => `<span style="color:${LOGO_COLORS[i % LOGO_COLORS.length]}">${esc(c)}</span>`).join('');
     const el = openWin('work', {
-      title: 'Work — smzulqurnain.work', w: 760, h: 640, x: (innerWidth - 760) / 2, y: workTop(), // centred between the menu bar and the dock
+      title: 'Work — smzulqurnain.work', w: 760, h: 640,
       body: `<div class="addr"><span>←&nbsp;→</span><b>smzulqurnain.work/featured</b></div>
         <div class="engine"><h1 class="logo" aria-label="${name}">${logo}</h1>
           <label class="search"><input type="search" placeholder="Search work… try “Perodua” or “TVC”" aria-label="Search work"><kbd>⌘K</kbd></label>
@@ -221,7 +218,7 @@ const APPS = {
 
   terminal() {
     const el = openWin('terminal', {
-      title: 'zsh — 80×24', w: 380, x: 28, y: 24,
+      title: 'zsh — 80×24', w: 380,
       body: `<div class="term" aria-live="polite"></div>`,
     });
     const t = el.querySelector('.term');
@@ -271,7 +268,7 @@ const APPS = {
   about() {
     const brands = new Set(PROJECTS.filter(p => p.client !== 'Personal').map(p => p.client)).size;
     return openWin('about', {
-      title: 'about.txt', w: 440, x: 200, y: 40,
+      title: 'about.txt', w: 440,
       body: `<div class="profile">
           <div class="avatar">${avatarHtml()}</div>
           <h3>${esc(S.name)}</h3><p>${esc(S.role)}</p>
@@ -335,7 +332,7 @@ function openProject(slug) {
   const blocks = p.blocks.slice();
   // a leading image becomes the edge-to-edge hero; otherwise the thumbnail is
   const heroSrc = blocks[0]?.kind === 'image' ? blocks.shift().image : p.img;
-  const hero = heroSrc ? `<img class="proj-hero" src="${heroSrc}" alt="${esc(p.title)}">` : '';
+  const hero = heroSrc ? `<div class="proj-hero"><img class="fill" src="${heroSrc}" alt="" aria-hidden="true" onload="if(this.naturalWidth/this.naturalHeight>3.4)this.remove()"><img src="${heroSrc}" alt="${esc(p.title)}"></div>` : '';
   // consecutive non-wide videos sit side by side in one row
   const grouped = [];
   for (const b of blocks) {
