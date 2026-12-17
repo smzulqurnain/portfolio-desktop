@@ -43,12 +43,14 @@
     el.lastChild.innerHTML = typeof n.text === 'function' ? n.text() : n.text;
     if (n.open) el.dataset.open = n.open; // app.js opens the window on click
     let timer;
-    const hide = () => { clearTimeout(timer); el.classList.add('out'); setTimeout(() => el.remove(), 250); };
+    const hide = () => { clearTimeout(timer); el.classList.remove('in'); timer = setTimeout(() => el.remove(), 650); };
     const wait = () => { clearTimeout(timer); timer = setTimeout(hide, STAY); };
-    el.addEventListener('click', hide);
-    el.addEventListener('pointerenter', () => clearTimeout(timer)); // stays while the mouse is on it
-    el.addEventListener('pointerleave', () => { if (!el.classList.contains('out')) wait(); });
-    tray.append(el); wait();
+    let done = false;
+    el.addEventListener('click', () => { done = true; hide(); });
+    // stays while the mouse is on it, and slides back if caught on its way out
+    el.addEventListener('pointerenter', () => { if (done) return; clearTimeout(timer); el.classList.add('in'); });
+    el.addEventListener('pointerleave', () => { if (!done) wait(); });
+    tray.append(el); el.offsetWidth; el.classList.add('in'); wait();
     return el;
   }
 

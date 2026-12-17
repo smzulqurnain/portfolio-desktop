@@ -84,13 +84,31 @@ function syncDock() {
   document.querySelectorAll('.dock [data-open]').forEach(b => b.classList.toggle('open', wins.has(b.dataset.open)));
   document.querySelectorAll('.mb-left nav [data-folder]').forEach(b => b.classList.toggle('on', wins.has('folder:' + b.dataset.folder)));
 }
-function closeWin(id) {
+// Windows grow out of whatever was clicked and go back to it when they close.
+let source = null; // { x, y, t } centre of the last clicked opener
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-open],[data-folder],[data-proj]'); if (!t) return;
+  source = { ...centre(t), t: performance.now() };
+}, true);
+function centre(el) { const r = el.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; }
+function aim(w, p) { // lean a short way towards point p
+  if (!p) { w.style.removeProperty('--fx'); w.style.removeProperty('--fy'); return; }
+  const d = desk.getBoundingClientRect(), k = 0.16, cap = 90;
+  const lean = v => Math.max(-cap, Math.min(cap, v * k)) + 'px';
+  w.style.setProperty('--fx', lean(p.x - (d.left + w.offsetLeft + w.offsetWidth / 2)));
+  w.style.setProperty('--fy', lean(p.y - (d.top + w.offsetTop + w.offsetHeight / 2)));
+}
+const leaving = new Map(); // windows still animating out
+
+function closeWin(id, to) {
   const w = wins.get(id); if (!w) return;
-  wins.delete(id); w.classList.add('closing');
-  w.addEventListener('animationend', () => w.remove(), { once: true });
-  setTimeout(() => w.remove(), 250);
+  wins.delete(id); leaving.set(id, w);
+  aim(w, to || w.source);
+  w.classList.add('closing');
+  setTimeout(() => { w.remove(); if (leaving.get(id) === w) leaving.delete(id); }, 400);
   syncDock();
 }
+const minimise = id => { const b = document.querySelector(`.dock [data-open="${id}"]`) || document.querySelector('.dock'); closeWin(id, centre(b)); };
 
 function openWin(id, { title, body, w = 560, h, x, y, foot }) {
   if (wins.has(id)) { focusWin(wins.get(id)); return wins.get(id); }
@@ -110,11 +128,24 @@ function openWin(id, { title, body, w = 560, h, x, y, foot }) {
   el.style.left = Math.max(12, Math.min(cx, vw - width - 12)) + 'px';
   el.style.top = cy + 'px';
   el.querySelector('.close').onclick = e => { e.stopPropagation(); closeWin(id); };
-  el.querySelector('.min').onclick = e => { e.stopPropagation(); closeWin(id); };
+  el.querySelector('.min').onclick = e => { e.stopPropagation(); minimise(id); };
   el.querySelector('.max').onclick = e => e.stopPropagation(); // green button: inactive
   el.addEventListener('pointerdown', () => focusWin(el));
   drag(el);
+  const old = leaving.get(id);
+  if (old) { el.style.left = old.style.left; el.style.top = old.style.top; } // reopened while closing: same spot
+  el.classList.add('pre');
   desk.append(el); wins.set(id, el); focusWin(el);
+  el.source = source && performance.now() - source.t < 400 ? source : null;
+  aim(el, el.source);
+  if (old) { // carry on from exactly where the closing window had got to
+    const now = getComputedStyle(old);
+    el.style.transform = now.transform; el.style.opacity = now.opacity;
+    old.remove(); leaving.delete(id);
+  }
+  el.offsetWidth; // commit the starting state, then let it spring into place
+  el.classList.remove('pre');
+  if (old) el.style.transform = el.style.opacity = '';
   return el;
 }
 
@@ -133,7 +164,8 @@ function drag(el) {
         el.style.top = (e.clientY - dr.top - 15) + 'px';
         r = el.getBoundingClientRect();
       }
-      const ox = e.clientX - r.left, oy = e.clientY - r.top;
+      // measured from the layout position, so grabbing a window that is still opening doesn't jump
+      const ox = e.clientX - dr.left - el.offsetLeft, oy = e.clientY - dr.top - el.offsetTop;
       handle.setPointerCapture(e.pointerId);
       el.classList.add('dragging');
       const move = ev => {
@@ -159,12 +191,13 @@ function drag(el) {
 // ---------- apps ----------
 const card = p => `<button class="file" data-proj="${p.slug}"><img src="${p.img}" alt="" loading="lazy">${esc(p.title)}</button>`;
 
+const workTop = () => { const vh = innerHeight - 34; return Math.max(10, (vh - 100 - Math.min(640, vh - 130)) / 2); };
 const APPS = {
   work() {
     const name = S.logo_word || (S.name || 'Zulqurnain').split(' ').pop();
     const logo = [...name].map((c, i) => `<span style="color:${LOGO_COLORS[i % LOGO_COLORS.length]}">${esc(c)}</span>`).join('');
     const el = openWin('work', {
-      title: 'Work — smzulqurnain.work', w: 760, h: 640, x: Math.max(12, innerWidth - 790), y: 24,
+      title: 'Work — smzulqurnain.work', w: 760, h: 640, x: (innerWidth - 760) / 2, y: workTop(), // centred between the menu bar and the dock
       body: `<div class="addr"><span>←&nbsp;→</span><b>smzulqurnain.work/featured</b></div>
         <div class="engine"><h1 class="logo" aria-label="${name}">${logo}</h1>
           <label class="search"><input type="search" placeholder="Search work… try “Perodua” or “TVC”" aria-label="Search work"><kbd>⌘K</kbd></label>
