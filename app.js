@@ -110,7 +110,7 @@ function closeWin(id, to) {
 }
 const minimise = id => { const b = document.querySelector(`.dock [data-open="${id}"]`) || document.querySelector('.dock'); closeWin(id, centre(b)); };
 
-function openWin(id, { title, body, w = 560, h }) {
+function openWin(id, { title, body, w = 560, h, x, y }) {
   if (wins.has(id)) { focusWin(wins.get(id)); return wins.get(id); }
   const el = tpl.content.firstElementChild.cloneNode(true);
   el.querySelector('.win-title').textContent = title;
@@ -129,9 +129,9 @@ function openWin(id, { title, body, w = 560, h }) {
   const old = leaving.get(id);
   el.classList.add('pre');
   desk.append(el);
-  // open in the centre, between the menu bar and the dock
-  el.style.left = Math.max(12, (vw - width) / 2) + 'px';
-  el.style.top = Math.max(10, (vh - 96 - el.offsetHeight) / 2) + 'px';
+  // open in the centre, between the menu bar and the dock (unless the window asks for its own spot)
+  el.style.left = Math.max(12, Math.min(x ?? (vw - width) / 2, vw - width - 12)) + 'px';
+  el.style.top = Math.max(10, y ?? (vh - 96 - el.offsetHeight) / 2) + 'px';
   if (old) { el.style.left = old.style.left; el.style.top = old.style.top; } // reopened while closing: same spot
   wins.set(id, el); focusWin(el);
   el.source = source && performance.now() - source.t < 400 ? source : null;
@@ -218,7 +218,7 @@ const APPS = {
 
   terminal() {
     const el = openWin('terminal', {
-      title: 'zsh — 80×24', w: 380,
+      title: 'zsh — 80×24', w: 380, x: 28, y: 24,
       body: `<div class="term" aria-live="polite"></div>`,
     });
     const t = el.querySelector('.term');
