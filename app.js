@@ -113,6 +113,7 @@ const minimise = id => { const b = document.querySelector(`.dock [data-open="${i
 function openWin(id, { title, body, w = 560, h, x, y }) {
   if (wins.has(id)) { focusWin(wins.get(id)); return wins.get(id); }
   const el = tpl.content.firstElementChild.cloneNode(true);
+  el.winId = id; // changes when a project window moves on to the next project
   el.querySelector('.win-title').textContent = title;
   el.setAttribute('aria-label', title);
   const b = el.querySelector('.win-body');
@@ -121,8 +122,8 @@ function openWin(id, { title, body, w = 560, h, x, y }) {
   const width = Math.min(w, vw - 24);
   el.style.width = width + 'px';
   if (h) el.style.height = Math.min(h, vh - 130) + 'px';
-  el.querySelector('.close').onclick = e => { e.stopPropagation(); closeWin(id); };
-  el.querySelector('.min').onclick = e => { e.stopPropagation(); minimise(id); };
+  el.querySelector('.close').onclick = e => { e.stopPropagation(); closeWin(el.winId); };
+  el.querySelector('.min').onclick = e => { e.stopPropagation(); minimise(el.winId); };
   el.querySelector('.max').onclick = e => e.stopPropagation(); // green button: inactive
   el.addEventListener('pointerdown', () => focusWin(el));
   drag(el);
@@ -327,9 +328,17 @@ const clipObserver = 'IntersectionObserver' in window ? new IntersectionObserver
   if (e.isIntersecting) e.target.play().catch(() => {}); else e.target.pause();
 }), { threshold: 0.15 }) : null;
 
-function openProject(slug) {
-  const p = PROJECTS.find(x => x.slug === slug); if (!p) return;
-  const blocks = p.blocks.slice();
+// the "Role: ..." line of a post is shown under its title instead of further down
+const ROLE = /^[ \t]*Role:[ \t]*(\S.*)$/mi;
+
+function projectHtml(p) {
+  let role = '';
+  const blocks = p.blocks.map(b => {
+    const m = !role && b.kind === 'text' && b.text.match(ROLE);
+    if (!m) return b;
+    role = m[1].trim();
+    return { ...b, text: b.text.replace(/[ \t]*Role:.*\n?/i, '') };
+  });
   // a leading image becomes the edge-to-edge hero; otherwise the thumbnail is
   const heroSrc = blocks[0]?.kind === 'image' ? blocks.shift().image : p.img;
   const hero = heroSrc ? `<div class="proj-hero"><img class="fill" src="${heroSrc}" alt="" aria-hidden="true" onload="if(this.naturalWidth/this.naturalHeight>3.4)this.remove()"><img src="${heroSrc}" alt="${esc(p.title)}"></div>` : '';
@@ -352,13 +361,31 @@ function openProject(slug) {
     if (b.kind === 'video') return player(b.video, p.title, b.shape);
     return '';
   }).join('');
-  const w = openWin('proj:' + slug, {
-    title: p.title, w: 760, h: 760,
-    body: `<article class="proj">${hero}<div class="proj-info"><h3>${esc(p.title)}${p.client ? `<small>${esc(p.client)}</small>` : ''}</h3><span class="tag" style="--c:${FOLDERS[p.cat].soft}">${FOLDERS[p.cat].name}</span></div>
-      <div class="post">${body}</div></article>`,
-  });
-  w.querySelectorAll('video.loop-clip').forEach(v => clipObserver ? clipObserver.observe(v) : (v.autoplay = true));
+  const next = PROJECTS[(PROJECTS.indexOf(p) + 1) % PROJECTS.length];
+  return `<article class="proj">${hero}<div class="proj-info"><h3>${esc(p.title)}${p.client ? `<small>${esc(p.client)}</small>` : ''}${role ? `<small class="role">Role: ${esc(role)}</small>` : ''}</h3><span class="tag" style="--c:${FOLDERS[p.cat].soft}">${FOLDERS[p.cat].name}</span></div>
+      <div class="post">${body}</div>
+      ${next !== p ? `<button class="next" data-next="${next.slug}"><img src="${next.img}" alt="" loading="lazy"><span><small>Next project</small>${esc(next.title)}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>` : ''}</article>`;
+}
+const playClips = w => w.querySelectorAll('video.loop-clip').forEach(v => clipObserver ? clipObserver.observe(v) : (v.autoplay = true));
+
+function openProject(slug) {
+  const p = PROJECTS.find(x => x.slug === slug); if (!p) return;
+  const w = openWin('proj:' + slug, { title: p.title, w: 760, h: 760, body: projectHtml(p) });
+  playClips(w);
   return w;
+}
+
+// the next project takes over the same window, wherever it has been dragged to
+function nextProject(w, slug) {
+  const id = 'proj:' + slug, p = PROJECTS.find(x => x.slug === slug); if (!p) return;
+  if (wins.has(id)) { closeWin(w.winId); return focusWin(wins.get(id)); } // already open in its own window
+  wins.delete(w.winId); wins.set(id, w); w.winId = id;
+  w.querySelector('.win-title').textContent = p.title;
+  w.setAttribute('aria-label', p.title);
+  const b = w.querySelector('.win-body');
+  b.innerHTML = projectHtml(p);
+  b.scrollTop = 0; b.tabIndex = -1; b.focus({ preventScroll: true });
+  playClips(w);
 }
 
 function clientList() {
@@ -375,8 +402,9 @@ function socials() {
 
 // ---------- wiring ----------
 document.addEventListener('click', e => {
-  const t = e.target.closest('[data-open],[data-folder],[data-proj]'); if (!t) return;
-  if (t.dataset.open) APPS[t.dataset.open]?.();
+  const t = e.target.closest('[data-open],[data-folder],[data-proj],[data-next]'); if (!t) return;
+  if (t.dataset.next) nextProject(t.closest('.win'), t.dataset.next);
+  else if (t.dataset.open) APPS[t.dataset.open]?.();
   else if (t.dataset.folder) openFolder(t.dataset.folder);
   else if (t.dataset.proj) openProject(t.dataset.proj);
 });

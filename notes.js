@@ -1,6 +1,6 @@
-// Little desktop notifications: one joke every 1-2 minutes, at most five per visit, never repeated.
+// Little desktop notifications: three per visit, 2-3 minutes apart, never repeated, none while a project is open.
 (() => {
-  const FIRST = 45e3, GAP = [60e3, 120e3], STAY = 5500, RETRY = 15e3, MAX = 5;
+  const FIRST = 45e3, GAP = [120e3, 180e3], STAY = 5500, RETRY = 15e3;
 
   // icon art: 24x24, drawn on a coloured circle
   const I = {
@@ -30,8 +30,7 @@
 
   const shuffle = a => a.map(v => [Math.random(), v]).sort((x, y) => x[0] - y[0]).map(v => v[1]);
   const jokes = shuffle(JOKES), links = shuffle(LINKS);
-  // joke, joke, link, joke, link
-  const queue = [jokes[0], jokes[1], links[0], jokes[2], links[1]].slice(0, MAX);
+  const queue = [jokes[0], jokes[1], links[0]];
 
   const tray = Object.assign(document.createElement('div'), { className: 'notes' });
   tray.setAttribute('role', 'status');
@@ -46,6 +45,7 @@
     let timer;
     const hide = () => { clearTimeout(timer); el.classList.remove('in'); timer = setTimeout(() => el.remove(), 450); };
     const wait = () => { clearTimeout(timer); timer = setTimeout(hide, STAY); };
+    el.hide = hide;
     let done = false;
     el.addEventListener('click', () => { done = true; hide(); });
     // stays while the mouse is on it, and slides back if caught on its way out
@@ -62,6 +62,11 @@
     || !!document.activeElement?.closest?.('input, textarea')
     || [...wins.keys()].some(id => id === 'reel' || id === 'error' || id.startsWith('proj:'))
     || !!document.querySelector('.ri, .ri-story');
+
+  // opening a project clears any note that is still up
+  document.addEventListener('click', e => {
+    if (e.target.closest('[data-proj]')) tray.querySelectorAll('.note-toast').forEach(n => n.hide());
+  });
 
   function next() {
     if (busy()) return setTimeout(next, RETRY);

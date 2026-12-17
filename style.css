@@ -151,6 +151,19 @@ button.wg:hover{transform:translateY(-3px)}
 .proj .proj-hero img{position:relative;width:100%;height:auto;max-height:clamp(150px,27vh,230px);aspect-ratio:auto;border:0;object-fit:contain}
 .proj .proj-hero .fill{position:absolute;inset:-40px;width:calc(100% + 80px);height:calc(100% + 80px);max-width:none;max-height:none;object-fit:cover;filter:blur(30px) brightness(.8)}
 .proj-info h3 small{display:block;font:500 12px var(--ui);color:var(--muted);margin-top:3px}
+.proj-info h3 .role{font-weight:700;font-size:13px;color:var(--ink);margin-top:6px}
+/* next project: full-width strip at the end of a post */
+.next{display:flex;align-items:center;gap:14px;width:100%;padding:14px 22px;text-align:left;border-top:var(--stroke) solid var(--ink);background:var(--yellow-soft);font:800 16px/1.25 var(--display);transition:background .15s}
+.next:hover{background:var(--yellow)}
+.next span{flex:1;min-width:0}
+.next small{display:block;font:600 12px var(--ui);margin-bottom:3px}
+.proj .next img{width:104px;flex:none;border:var(--stroke) solid var(--ink);border-radius:10px}
+.next svg{width:26px;flex:none;fill:none;stroke:var(--ink);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s var(--spring)}
+.next:hover svg{transform:translateX(5px)}
+.next:active svg{transform:translateX(8px)}
+.win-body:focus{outline:none}
+.proj{animation:projin .2s ease-out}
+@keyframes projin{from{opacity:0}}
 .post{padding:0 22px 26px;display:flex;flex-direction:column;gap:14px}
 .post-h{margin:12px 0 -4px;font:800 18px/1.2 var(--display)}
 .post-text{max-width:62ch;color:#2b2b2b}
@@ -176,7 +189,7 @@ video.post-img{display:block}
 .video-row.n1 .player.square{max-width:460px}
 /* showreel window: player sits edge to edge */
 .win-body > .player{border:0;border-bottom:var(--stroke) solid var(--ink);border-radius:0;max-width:none}
-@media (max-width:720px){.post{padding:0 14px 20px}.post-gallery img,.post-gallery video{height:150px}}
+@media (max-width:720px){.post{padding:0 14px 20px}.next{padding:12px 14px}.proj .next img{width:84px}.post-gallery img,.post-gallery video{height:150px}}
 
 /* folder */
 .files{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 12px;padding:16px}
