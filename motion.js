@@ -66,6 +66,30 @@
   document.addEventListener('focusin', e => { const c = cardAt(e); if (c?.matches(':focus-visible')) { stop(); start(c); } });
   document.addEventListener('focusout', e => { if (live && cardAt(e) === live.card) stop(); });
 
+  // loops for the thumbnails on screen load ahead, two at a time, so hovering starts at once.
+  // Not on touch screens, data saver or slow connections: those load on hover only.
+  const net = navigator.connection;
+  if (canHover.matches && !net?.saveData && !/2g/.test(net?.effectiveType || '') && !(net?.downlink < 1)) {
+    const wanted = new Set(); let busy = 0;
+    const next = () => {
+      while (busy < 2 && wanted.size) {
+        const c = wanted.values().next().value; wanted.delete(c);
+        if (!c.isConnected || cache.has(c.dataset.clip)) continue;
+        busy++; clip(c.dataset.clip).then(() => { busy--; next(); });
+      }
+    };
+    let rest = 0; // wait for scrolling to settle
+    const near = new IntersectionObserver(es => {
+      es.forEach(e => e.isIntersecting ? wanted.add(e.target) : wanted.delete(e.target));
+      clearTimeout(rest); rest = setTimeout(next, 350);
+    }, { threshold: .3 });
+    new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(n => {
+      if (n.nodeType !== 1) return;
+      if (n.matches('.file[data-clip]')) near.observe(n);
+      n.querySelectorAll('.file[data-clip]').forEach(c => near.observe(c));
+    }))).observe(document.body, { childList: true, subtree: true });
+  }
+
   // ---------- before / after ----------
   const isClip = src => /\.(mp4|webm)(\?|$)/i.test(src);
   const side = (src, cls) => isClip(src)
