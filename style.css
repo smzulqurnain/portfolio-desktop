@@ -271,7 +271,7 @@ video.post-img{display:block}
 
 /* ===== joke notifications (notes.js) ===== */
 .notes{position:fixed;top:46px;right:12px;z-index:8900;display:flex;flex-direction:column;align-items:flex-end;gap:8px;pointer-events:none}
-.note-toast{pointer-events:auto;display:flex;align-items:center;gap:11px;max-width:min(420px,calc(100vw - 24px));padding:11px 18px 11px 12px;background:var(--ink);color:var(--paper);border-radius:14px;font:700 13px/1.35 var(--ui);text-align:left;transform:translateX(calc(100% + 24px));transition:transform .6s var(--spring)}
+.note-toast{pointer-events:auto;display:flex;align-items:center;gap:11px;max-width:min(420px,calc(100vw - 24px));padding:9px 16px 9px 10px;background:var(--paper);color:var(--ink);border:var(--stroke) solid var(--ink);border-radius:14px;font:700 13px/1.35 var(--ui);text-align:left;transform:translateX(calc(100% + 24px));transition:transform .6s var(--spring)}
 .note-toast.in{transform:none}
 .note-toast.in:active{transform:scale(.97);transition-duration:.1s}
 .note-toast svg{width:30px;height:30px;flex:none;--ink:#18191f}
