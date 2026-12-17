@@ -356,7 +356,7 @@ document.addEventListener('keydown', e => {
 });
 
 // wallpaper: kit colours
-const WALLS = ['#c56a6c', '#59c3af', '#ffbd12', '#ff89bb'];
+const WALLS = ['#c56a6c', '#59c3af', '#7286b5', '#ffbd12', '#ff89bb'];
 let wall = 0;
 try { wall = +localStorage.getItem('wall') || 0; } catch {}
 const setWall = () => { document.body.style.setProperty('--desk', WALLS[wall % WALLS.length]); try { localStorage.setItem('wall', wall % WALLS.length); } catch {} };
