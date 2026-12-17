@@ -226,6 +226,10 @@ video.post-img{display:block}
 .ksfx:hover{background:var(--chrome)}
 .ksfx.off{color:var(--muted);opacity:.55}
 .ksfx.off::after{content:"";position:absolute;left:2px;right:2px;top:50%;height:2px;background:var(--orange);transform:rotate(-30deg);border-radius:2px}
+.theme{width:20px;height:20px;display:grid;place-items:center;border-radius:4px}
+.theme svg{width:18px;height:18px}
+.theme:hover{background:var(--chrome)}
+.theme .sun{display:none}
 .wall{width:16px;height:16px;border-radius:50%;border:var(--stroke) solid var(--ink);background:conic-gradient(var(--pink) 0 25%,var(--mint) 0 50%,var(--blue) 0 75%,var(--yellow) 0)}
 
 /* ===== Render Invaders ===== */
@@ -301,4 +305,34 @@ video.post-img{display:block}
 }
 /* very small phones: not enough room for one row, so the time drops below (still right-aligned) */
 @media (max-width:359px){.wg-clock{flex-wrap:wrap}.wg-day{width:100%}.wg-time{font-size:26px}.wg-ampm{font-size:11px}}
+
+/* ===== dark mode ===== */
+:root[data-theme=dark]{
+  --ink:#f3f1ec;
+  --paper:#1e1f27;
+  --muted:#b4b7c4;
+  --grid-line:rgba(255,255,255,.2);
+  --chrome:#343641;
+  color-scheme:dark;
+}
+[data-theme=dark] body{background:#2c2229;background:color-mix(in srgb,var(--desk) 34%,#14151b)}
+[data-theme=dark] .theme .moon{display:none}
+[data-theme=dark] .theme .sun{display:inline}
+/* bright fills keep the kit's dark ink for their outline and text */
+[data-theme=dark] :is(.chip[style]:not(.on),.tag,.hl,.mail,.dock button svg,.ri-toast svg,.reel a,.ri,.ri-story,.ri-share){--ink:#18191f}
+[data-theme=dark] :is(.chip[style]:not(.on),.tag,.hl,.mail,.ri-mute,.btn.ghost:hover,.credit a:hover){color:#18191f}
+[data-theme=dark] .mail{background-size:100% 100%;padding:0 6px}
+[data-theme=dark] .profile{color:#fff}
+[data-theme=dark] :is(.player,.reel){background:#0e0f13}
+[data-theme=dark] .player iframe{color-scheme:light}
+[data-theme=dark] .search input{color:inherit}
+[data-theme=dark] .search input::placeholder{color:#a3a6b5;opacity:1}
+[data-theme=dark] .post-text{color:#dcdee6}
+[data-theme=dark] .addr{border-bottom-color:#4a4c59}
+[data-theme=dark] .credit{border-top-color:#4a4c59}
+[data-theme=dark] .finder button:is(:hover,:focus-visible){background:rgba(255,255,255,.08)}
+[data-theme=dark] .wg-label i:nth-child(2){background:#6f8cff}
+[data-theme=dark] .ri-hud{background:#262832;color:#f3f1ec}
+[data-theme=dark] :focus-visible{outline-color:#8ea4ff}
+[data-theme=dark] .dock::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 80' preserveAspectRatio='none'%3E%3Cpath d='M18 1H382L399 67H1Z' fill='%232b2d38' stroke='%23f3f1ec' stroke-width='2' vector-effect='non-scaling-stroke' stroke-linejoin='round'/%3E%3Cpath d='M1 67H399V79H1Z' fill='%2317181e' stroke='%23f3f1ec' stroke-width='2' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E")}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
