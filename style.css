@@ -155,6 +155,11 @@ button.wg:hover{transform:translateY(-3px)}
 /* next project: full-width strip at the end of a post */
 .next{display:flex;align-items:center;gap:14px;width:100%;padding:14px 22px;text-align:left;border-top:var(--stroke) solid var(--ink);background:var(--yellow-soft);font:800 16px/1.25 var(--display);transition:background .15s}
 .next:hover{background:var(--yellow)}
+/* the strip runs to the window's bottom edge; the drag ledge sits invisibly on top of it */
+.proj{min-height:100%;display:flex;flex-direction:column}
+.proj .next{margin-top:auto}
+.win:has(.proj) .win-foot{position:absolute;left:0;right:0;bottom:0}
+.win:has(.proj){overflow:hidden}
 .next span{flex:1;min-width:0}
 .next small{display:block;font:600 12px var(--ui);margin-bottom:3px}
 .proj .next img{width:104px;flex:none;border:var(--stroke) solid var(--ink);border-radius:10px}
@@ -189,7 +194,7 @@ video.post-img{display:block}
 .video-row.n1 .player.square{max-width:460px}
 /* showreel window: player sits edge to edge */
 .win-body > .player{border:0;border-bottom:var(--stroke) solid var(--ink);border-radius:0;max-width:none}
-@media (max-width:720px){.post{padding:0 14px 20px}.next{padding:12px 14px}.proj .next img{width:84px}.post-gallery img,.post-gallery video{height:150px}}
+@media (max-width:720px){.post{padding:0 14px 20px}.next{padding:12px 14px 16px}.proj .next img{width:84px}.post-gallery img,.post-gallery video{height:150px}}
 
 /* folder */
 .files{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 12px;padding:16px}
