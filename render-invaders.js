@@ -285,7 +285,7 @@
     if (pos === CODE.length) { pos = 0; unlock(); }
   }
   // the dock icon only exists once the game is "installed"
-  const ICON = `<span class="tip" aria-hidden="true">Render Invaders</span><svg viewBox="0 0 40 40"><rect x="3" y="5" width="34" height="30" rx="7" fill="var(--yellow)" stroke="var(--ink)" stroke-width="2.4"/><path d="M14 19a6 6 0 0 1 12 0" fill="var(--mint)" stroke="var(--ink)" stroke-width="2"/><ellipse cx="20" cy="21" rx="11" ry="3.6" fill="#fff" stroke="var(--ink)" stroke-width="2"/><path d="M15 25l-2 4M20 25v4M25 25l2 4" stroke="var(--ink)" stroke-width="2" stroke-linecap="round"/></svg>`;
+  const ICON = `<span class="tip" aria-hidden="true">Render Invaders</span><img src="assets/icons/gamepad.svg" alt="" draggable="false">`;
   function installIcon(animate) {
     const dock = document.querySelector('.dock');
     if (!dock || dock.querySelector('[data-open="invaders"]')) return false;
@@ -295,7 +295,7 @@
       b.classList.add('ri-installing');
       b.addEventListener('animationend', () => b.classList.remove('ri-installing'), { once: true });
     }
-    dock.append(b);
+    dock.insertBefore(b, dock.querySelector('[data-open="trash"]')); // Trash stays last
     return true;
   }
   // installed only for this page view: a reload removes it, so the code is needed every visit

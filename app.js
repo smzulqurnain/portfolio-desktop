@@ -55,11 +55,13 @@ const player = (u, title, shape = 'wide') => {
 const paras = t => esc(t).split(/\n{2,}/).map(x => `<p>${x.replace(/\n/g, '<br>')}</p>`).join('');
 
 const FOLDERS = {
-  social: { name: 'Social', page: 'social-media', color: 'ff89bb', soft: 'var(--pink-soft)', blurb: 'Launches, KOL and always-on content' },
-  tvc:    { name: 'TVC', page: 'tvc-motion', color: 'e9e7fc', soft: 'var(--blue-soft)', blurb: 'Broadcast spots and DOOH' },
-  events: { name: 'Events', page: 'events', color: 'f95a2c', soft: '#ffd9cc', blurb: 'Stage openers and event visuals' },
-  hobby:  { name: 'Hobby', page: 'hobby', color: 'ffbd12', soft: 'var(--yellow-soft)', blurb: 'AI tests, renders, side projects' },
+  social: { name: 'Social', page: 'social-media', icon: 'folder-picture', soft: 'var(--pink-soft)', blurb: 'Launches, KOL and always-on content' },
+  tvc:    { name: 'TVC', page: 'tvc-motion', icon: 'folder-video', soft: 'var(--blue-soft)', blurb: 'Broadcast spots and DOOH' },
+  events: { name: 'Events', page: 'events', icon: 'folder-music', soft: '#ffd9cc', blurb: 'Stage openers and event visuals' },
+  hobby:  { name: 'Hobby', page: 'hobby', icon: 'folder-house', soft: 'var(--yellow-soft)', blurb: 'AI tests, renders, side projects' },
 };
+// icons: Small-n-flat by Paomedia (CC0), in assets/icons
+const icon = n => `<img class="ico" src="assets/icons/${n}.svg" alt="" draggable="false">`;
 const LOGO_COLORS = ['#1947e6', '#f95a2c', '#ffbd12', '#ff89bb', '#00c6ae', '#1947e6', '#f95a2c', '#ffbd12', '#ff89bb', '#00c6ae'];
 const AVATAR = `<svg viewBox="0 0 92 92" fill="none" stroke="#18191f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
   <path d="M22 92c2-16 12-24 24-24s22 8 24 24" fill="#fff"/><path d="M38 68v-8h16v8" fill="#fff"/>
@@ -280,7 +282,7 @@ const APPS = {
         <div class="note">
           <div class="tags">${Object.values(FOLDERS).map(f => `<span class="tag" style="--c:${f.soft}">${f.name}</span>`).join('')}<span class="tag" style="--c:#d6f2ec">AI</span></div>
           ${paras(S.bio || '')}
-          <p class="credit"><span class="copy">© ${new Date().getFullYear()} ${esc(S.name || "SM Zulqurnain")}.</span>UI based on the <a href="https://contrauikit.com/" target="_blank" rel="noopener">Contra Wireframe Kit</a> by <a href="https://vijayverma.co/" target="_blank" rel="noopener">Vijay Verma</a>.</p></div>`,
+          <p class="credit"><span class="copy">© ${new Date().getFullYear()} ${esc(S.name || "SM Zulqurnain")}.</span>UI based on <a href="https://contrauikit.com/" target="_blank" rel="noopener">Contra Wireframe Kit</a> by <a href="https://vijayverma.co/" target="_blank" rel="noopener">Vijay Verma</a>. Icons by <a href="https://github.com/paomedia/small-n-flat" target="_blank" rel="noopener">Paomedia</a>.</p></div>`,
     });
   },
 
@@ -299,15 +301,11 @@ const APPS = {
   finder() {
     const el = openWin('finder', {
       title: 'Folders', w: 420,
-      body: `<div class="finder">${Object.entries(FOLDERS).map(([k, f]) => `<button data-folder="${k}" title="${esc(f.blurb)}"><span class="ico folder" style="background-image:${folderSvg(f.color).replace(/"/g, '&quot;')}"></span><span class="finder-name">${f.name}</span></button>`).join('')}</div>`,
+      body: `<div class="finder">${Object.entries(FOLDERS).map(([k, f]) => `<button data-folder="${k}" title="${esc(f.blurb)}">${icon(f.icon)}<span class="finder-name">${f.name}</span></button>`).join('')}</div>`,
     });
     return el;
   },
 };
-
-function folderSvg(col) {
-  return `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 46'%3E%3Cpath d='M2 7a4 4 0 014-4h14l4 5h26a4 4 0 014 4v28a4 4 0 01-4 4H6a4 4 0 01-4-4z' fill='%23${col}' stroke='%2318191f' stroke-width='2.4' stroke-linejoin='round'/%3E%3Cpath d='M2 15h52' stroke='%2318191f' stroke-width='2'/%3E%3C/svg%3E")`;
-}
 
 function openFolder(key) {
   const f = FOLDERS[key];
